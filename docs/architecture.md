@@ -59,8 +59,7 @@ succeeded the same day.
 
 Since November 2026, Malun's production runs on a rented VPS in the EU
 (application, PostgreSQL and Keycloak), not in the lab. A mobile app needs an
-uptime and a network path that a home connection does not guarantee, and I
-will be abroad for months.
+uptime and a network path that a home connection does not guarantee.
 
 The lab keeps the role of workshop: code, staging and approval happen here.
 The connection goes one way:

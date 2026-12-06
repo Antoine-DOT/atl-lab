@@ -10,7 +10,7 @@
 | **Staging that mirrors production** | What I accept is exactly what ships. Bugs show up on a URL I can open on my phone, not in production. |
 | **A shared memory rather than hand-offs** | A versioned Obsidian vault replaced a home-made tracking service: one source, readable by me and by the agents. |
 | **Debian 12 for new containers** | The installed Proxmox version rejected the newer template. Waiting was cheaper than forcing it. |
-| **No off-site backup yet** | A known single point of failure, accepted for now. Services that start earning money will move to a hosting provider rather than stay at home. |
+| **Paying services leave the lab** | Services that start earning money move to a hosting provider rather than stay at home. The lab keeps an encrypted copy of its backups off site. |
 
 ## How it got here
 

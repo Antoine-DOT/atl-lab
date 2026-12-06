@@ -53,9 +53,7 @@ could be manipulated, and their permissions are sized for that:
 - settings that would let an agent change lab infrastructure on its own only
   exist on my Mac, where I drive the session in real time;
 - on the dev machine, agents get a description of the lab, not broader
-  permissions;
-- any remaining wide access (an old admin key, for example) is tracked as
-  debt to remove, not as a convenience to keep.
+  permissions.
 
 ## Secrets
 
