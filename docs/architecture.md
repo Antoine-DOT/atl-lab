@@ -9,7 +9,7 @@ the firewall, which drops anything not explicitly allowed.
 | Zone | What lives there | Who can reach it |
 | --- | --- | --- |
 | **Public** | Reverse proxy, static site, staging platform | The Internet reaches the proxy only. Staging answers VPN clients only. |
-| **Applications** | Nothing in production today. Malun used to run here and its old VM is stopped, kept briefly as a fallback | The proxy, on a single port, to a single machine |
+| **Applications** | Nothing today. Malun used to run here; its old VM has been removed | Nobody: the firewall rules that led to it were removed too |
 | **Core** | DNS, time, logs, metrics, SSH bastion | The services everything else depends on |
 | **Dev & AI** | Development machine, AI agents, shared memory | Where changes are prepared, tested and documented |
 | **Observation** | Observer | Reads every zone, can change nothing |
@@ -28,8 +28,8 @@ needs them (the firewall, Observer, the dev machine).
    and no data.
 5. A small container (1 core, 512 MB) serves static files.
 
-The application zone is only reachable from the proxy, on one port. When Malun
-ran here, its identity provider was only exposed through an allowlist of
+When Malun ran in the application zone, only the proxy could reach it, on one
+port, and its identity provider was only exposed through an allowlist of
 paths: admin consoles and the endpoints the app does not need returned 404 at
 the proxy.
 
@@ -93,5 +93,6 @@ any traffic moves. See
 
 - Prometheus and Grafana for metrics, a central log server, and Observer for
   state checks (see [AI agents](ai-agents.md)).
-- Every machine is backed up nightly to a dedicated disk.
+- Every machine is backed up nightly to a dedicated disk. The essentials also
+  leave the house encrypted every night, and the machine images every week.
 - Releases are kept on disk, so rolling back never depends on rebuilding.

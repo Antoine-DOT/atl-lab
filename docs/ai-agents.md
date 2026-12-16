@@ -8,19 +8,19 @@ one checks, and I decide.
 
 | Who | Role | In practice |
 | --- | --- | --- |
-| **Claude Code** | Orchestrates | Plans, writes code, delegates, reviews, and explains the result to me in plain words |
-| **Codex** | Executes | Gets bounded, verifiable tasks: reading, searching, inventories, scoped changes, targeted tests |
+| **Claude Code** | Orchestrates | Plans, writes code, tests, and explains the result to me in plain words |
+| **Codex** | Advises | Gives a second opinion and generates images, read-only. It no longer writes code |
 | **Observer** | Checks | Reads the real state of every machine and reports what works, what broke and what changed |
 | **Me** | Decides | Visual acceptance, production releases and firewall changes need my confirmation |
 
 Every task follows the same loop: need → plan → code → validation →
 acceptance → memory.
 
-## Delegation
+## A second opinion
 
-Claude Code is the more expensive agent to run, so work that can be checked
-afterwards goes to Codex: reading a codebase, listing things, small bounded
-changes. Claude writes the brief and reviews the result. When Codex runs, a
+Codex used to take small bounded coding tasks. Since December 2026, Claude Code
+writes all the code, and Codex is only asked for a second opinion or an image.
+Claude writes the brief and brings back the answer. When Codex runs, a
 single background wait reports when it is done, instead of polling.
 
 ## Observer: see everything, touch nothing

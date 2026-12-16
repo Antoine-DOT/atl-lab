@@ -6,7 +6,7 @@ AI agents that work within strict limits.
 
 It is not a sandbox I rebuild every month. It hosts services that are actually
 used: my [personal site](https://antoineleflon.com), a private staging platform,
-and the development machine where Claude Code and Codex work. Malun, my
+and the development machine where Claude Code works. Malun, my
 Mandarin learning app, is prepared and tested here, then runs in production
 on a rented VPS in the EU (see [Architecture](docs/architecture.md)).
 
@@ -21,7 +21,7 @@ flowchart LR
     fw --> proxy[Reverse proxy<br/>TLS, no app, no data]
     proxy --> site[Static site]
     proxy -->|VPN clients only| preview[Staging]
-    dev[Dev machine<br/>Claude Code, Codex] -->|archive only, no shell| site
+    dev[Dev machine<br/>Claude Code] -->|archive only, no shell| site
     dev -->|restricted account| preview
     dev -->|approved release| gh[GitHub]
     vps[Malun production<br/>rented VPS, EU] -->|pulls the release, HTTPS| gh
@@ -53,4 +53,4 @@ flowchart LR
 
 Proxmox VE · Debian · nftables · WireGuard · BIND · Nginx · Let's Encrypt ·
 Keycloak (OIDC) · Docker Compose · PostgreSQL · Prometheus · Grafana ·
-Claude Code · Codex
+Claude Code
