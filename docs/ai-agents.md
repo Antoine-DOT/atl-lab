@@ -1,8 +1,8 @@
 # AI agents
 
 The lab is administered with AI agents, inside the limits described in the
-[security model](security-model.md). The principle: one agent acts, another
-one checks, and I decide.
+[security model](security-model.md). The principle: an agent acts, the live
+system is checked, and I decide.
 
 ## Roles
 
@@ -10,7 +10,6 @@ one checks, and I decide.
 | --- | --- | --- |
 | **Claude Code** | Orchestrates | Plans, writes code, tests, and explains the result to me in plain words |
 | **Codex** | Advises | Gives a second opinion and generates images, read-only. It no longer writes code |
-| **Observer** | Checks | Reads the real state of every machine and reports what works, what broke and what changed |
 | **Me** | Decides | Visual acceptance, production releases and firewall changes need my confirmation |
 
 Every task follows the same loop: need → plan → code → validation →
@@ -23,29 +22,12 @@ writes all the code, and Codex is only asked for a second opinion or an image.
 Claude writes the brief and brings back the answer. When Codex runs, a
 single background wait reports when it is done, instead of polling.
 
-## Observer: see everything, touch nothing
+## Checking the result
 
-When an agent says "it's fixed", that is not taken at face value: it asks
-Observer, which looks at the machines.
-
-- **Everywhere, read-only.** Observer reads services, updates, disks,
-  network, firewall state and the hypervisor's API. On each server, its SSH
-  key can only run one predefined collector that reads and changes nothing.
-- **A narrow front door.** Agents on the dev machine reach Observer through
-  one account whose key is pinned to a dispatcher. The dispatcher accepts a
-  strict JSON request and checks the target, the operation and the
-  arguments against allowlists. The caller cannot choose a destination,
-  command, path or credential.
-- **Summary first.** A snapshot gives each machine a status (`ok`,
-  `degraded`, `unreachable`, `unknown`) with short alerts. From there, one
-  targeted operation, then bounded logs if needed. A delta call shows what
-  changed since the last one: a service down, a rule added, an update waiting.
-- **Honest answers.** Results carry their source, method and timestamp, and
-  answers label what is a live fact, what comes from documentation, what is
-  inferred and what is unknown. Live evidence wins over documentation.
-- **Isolated.** Observer has its own network zone. It holds no write access
-  of its own: the rare changes that go through it require a manifest signed
-  with a key that never leaves my Mac.
+When an agent says "it's fixed", that is not taken at face value: the live
+system is checked, and Prometheus and Grafana keep watching it. A read-only
+agent called Observer used to do those checks; nothing relied on it any more,
+so it was removed in December 2026.
 
 ## Shared memory
 

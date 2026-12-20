@@ -6,8 +6,7 @@
    allowed, between zones as well as from the Internet.
 2. **One way in.** Only the reverse proxy faces the Internet, and it holds no
    application or data.
-3. **Separate zones.** Public, applications, core, dev, observation and home
-   Wi-Fi each have their own network.
+3. **Separate zones.** Public, applications, core, dev and home Wi-Fi each have their own network.
 4. **Only what is needed.** Each access does one thing. A deploy key can only
    deploy. No agent ships to production without my approval.
 5. **Observe without touching.** Monitoring never comes with the right to
@@ -28,8 +27,6 @@ input and refuses anything else.
 | Site deployment | Upload a release archive, which is checked and switched in atomically | Open a shell, choose a rollback target, touch anything outside the site |
 | Staging deployment | `deploy`, `status`, `remove`, `rollback` for a registered project | Publish ports, mount host paths, run privileged containers, reach the Docker socket |
 | Staging controller update | Install an exact commit of the controller, or roll back | Run any other command; the updater cannot update itself |
-| Observer queries | A fixed list of read operations, validated on the Observer side | Pick a destination, a command, a path or a credential |
-| Changes through Observer | Install a bundle, only with a manifest I signed | Sign anything: the signing key stays on my Mac |
 | Malun production | Inspect and operate the app within the runbooks | Release or roll back without my approval |
 
 Firewall changes follow the same pattern: a dedicated tool applies a rule

@@ -1,7 +1,7 @@
 # ATL-Lab
 
 My home lab, run like a small company's infrastructure: segmented networks,
-one way in from the Internet, controlled releases, read-only monitoring, and
+one way in from the Internet, controlled releases, monitoring, and
 AI agents that work within strict limits.
 
 It is not a sandbox I rebuild every month. It hosts services that are actually
@@ -26,7 +26,6 @@ flowchart LR
     dev -->|approved release| gh[GitHub]
     vps[Malun production<br/>rented VPS, EU] -->|pulls the release, HTTPS| gh
     fw -.->|backups pulled, read-only| vps
-    observer[Observer<br/>read-only] -.-> proxy & site & preview & dev
 ```
 
 ## Contents
@@ -35,7 +34,7 @@ flowchart LR
 | --- | --- |
 | [Architecture](docs/architecture.md) | Network zones, the path of a request, environments, how a release ships |
 | [Security model](docs/security-model.md) | The six rules, how every access is scoped, what agents can never touch |
-| [AI agents](docs/ai-agents.md) | Who does what between Claude Code, Codex, Observer and me, and the shared memory |
+| [AI agents](docs/ai-agents.md) | Who does what between Claude Code, Codex and me, and the shared memory |
 | [Decisions](docs/decisions.md) | Technical choices and the trade-offs behind them |
 
 ## Code

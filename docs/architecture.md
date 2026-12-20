@@ -12,11 +12,10 @@ the firewall, which drops anything not explicitly allowed.
 | **Applications** | Nothing today. Malun used to run here; its old VM has been removed | Nobody: the firewall rules that led to it were removed too |
 | **Core** | DNS, time, logs, metrics, SSH bastion | The services everything else depends on |
 | **Dev & AI** | Development machine, AI agents, shared memory | Where changes are prepared, tested and documented |
-| **Observation** | Observer | Reads every zone, can change nothing |
 | **Home Wi-Fi** | Phones, laptops, connected devices | A separate network, never trusted |
 
 Most services run in unprivileged LXC containers. Full VMs are kept for what
-needs them (the firewall, Observer, the dev machine).
+needs them (the firewall, the dev machine).
 
 ## The path of a request
 
@@ -91,8 +90,7 @@ any traffic moves. See
 
 ## Monitoring and backups
 
-- Prometheus and Grafana for metrics, a central log server, and Observer for
-  state checks (see [AI agents](ai-agents.md)).
+- Prometheus and Grafana for metrics, and a central log server.
 - Every machine is backed up nightly to a dedicated disk. The essentials also
   leave the house encrypted every night, and the machine images every week.
 - Releases are kept on disk, so rolling back never depends on rebuilding.
